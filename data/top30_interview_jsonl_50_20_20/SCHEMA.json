@@ -1,0 +1,25 @@
+{
+  "schema": "google-compatible-v1.1",
+  "one_object_per_jsonl_file": true,
+  "minimums": {
+    "questions": 50,
+    "system_design": 20,
+    "behavioral": 20,
+    "sources": 5
+  },
+  "top_level": [
+    "company",
+    "last_updated",
+    "research_window",
+    "preparation_order",
+    "topics",
+    "patterns",
+    "questions",
+    "system_design",
+    "behavioral",
+    "level_guidance",
+    "sources"
+  ],
+  "compatibility_note": "Existing fields are preserved. evidence_type and source_ids are backward-compatible additions.",
+  "evidence_note": "Representative questions are explicitly labeled and must not be displayed as confirmed verbatim interview questions."
+}

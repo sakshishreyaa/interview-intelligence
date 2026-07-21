@@ -1,0 +1,275 @@
+{
+  "generated": "2026-07-21",
+  "companies": [
+    {
+      "company": "Adobe",
+      "file": "adobe.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Airbnb",
+      "file": "airbnb.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Amazon",
+      "file": "amazon.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Apple",
+      "file": "apple.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Atlassian",
+      "file": "atlassian.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Cloudflare",
+      "file": "cloudflare.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "CRED",
+      "file": "cred.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "CrowdStrike",
+      "file": "crowdstrike.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Databricks",
+      "file": "databricks.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Flipkart",
+      "file": "flipkart.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Google",
+      "file": "google.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Intuit",
+      "file": "intuit.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "LinkedIn",
+      "file": "linkedin.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Meesho",
+      "file": "meesho.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Meta",
+      "file": "meta.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Microsoft",
+      "file": "microsoft.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Myntra",
+      "file": "myntra.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Netflix",
+      "file": "netflix.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Oracle",
+      "file": "oracle.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Palo Alto Networks",
+      "file": "palo_alto_networks.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "PhonePe",
+      "file": "phonepe.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Razorpay",
+      "file": "razorpay.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Salesforce",
+      "file": "salesforce.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "ServiceNow",
+      "file": "servicenow.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Snowflake",
+      "file": "snowflake.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Stripe",
+      "file": "stripe.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Swiggy",
+      "file": "swiggy.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Uber",
+      "file": "uber.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Zepto",
+      "file": "zepto.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    },
+    {
+      "company": "Zscaler",
+      "file": "zscaler.jsonl",
+      "dsa_questions": 50,
+      "system_design_questions": 20,
+      "behavioral_questions": 20,
+      "sources": 5,
+      "last_updated": "2026-07-21"
+    }
+  ]
+}
