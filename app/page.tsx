@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/section";
 import { CompanyCard } from "@/components/company-card";
+import { PracticePackGrid } from "@/components/practice-pack-grid";
+import practiceCatalog from "@/data/practice/catalog.json";
 import { StatList } from "@/components/stat-list";
 import { QuestionRankTable, type QuestionRow } from "@/components/question-rank-table";
 
@@ -40,23 +42,26 @@ export default function HomePage() {
       <section className="max-w-3xl space-y-6">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Interview Intelligence</h1>
         <p className="text-lg text-muted-foreground">
-          The highest-confidence interview questions, based on recent interview data through 2026.
-          Pick a company and see exactly what to study.
+          Explore curated interview study guides and original role-based exercises. Pick a company, build a practice queue and keep track of your preparation.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <Link href="#companies">Choose company</Link>
+            <Link href="/practice">Start practicing</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/search">Search everything</Link>
+            <Link href="/companies">Choose company</Link>
           </Button>
         </div>
       </section>
 
+      <Section title="New · Role-based practice" description={practiceCatalog.questions.length + " original practice prompts across " + practiceCatalog.packs.length + " company-focused packs, with follow-ups, review criteria and private progress."} action={<Link href="/practice" className="text-sm underline underline-offset-4">All questions →</Link>}>
+        <PracticePackGrid />
+      </Section>
+
       <section id="companies" className="scroll-mt-24">
         <Section
           title="Choose a company"
-          description="What each company actually asks, ranked by confidence."
+          description="Legacy company guides with editorial confidence rankings. These are study signals, not verified hiring probabilities."
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {companies.map((company) => (
@@ -107,8 +112,8 @@ export default function HomePage() {
       </div>
 
       <Section
-        title="Most asked questions"
-        description="Highest-confidence questions across every company."
+        title="High-priority questions"
+        description="Questions ranked by editorial confidence in the legacy dataset, not interview frequency."
         action={
           <Link
             href="/dsa/questions"
