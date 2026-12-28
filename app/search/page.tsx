@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildAllSearchDocs } from "@/lib/search";
 import { PageHeader } from "@/components/page-header";
 import { Explorer } from "@/components/explorer";
@@ -24,10 +25,11 @@ export default async function SearchPage({
         title="Search"
         description="Find companies, topics, patterns, questions and more in seconds."
       />
+      <p className="mb-4 text-sm text-muted-foreground">Looking for original role-based questions? <Link href={"/practice" + (q ? "?q=" + encodeURIComponent(q) : "")} className="font-medium underline underline-offset-4">Search the practice bank</Link>.</p>
       <Explorer
         docs={docs}
         facets={["kind", "difficulty", "company", "level"]}
-        placeholder="Search everything…"
+        placeholder="Search curated guides…"
         initialQuery={q ?? ""}
       />
     </div>
