@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import practiceCatalog from "@/data/practice/catalog.json";
 import { notFound } from "next/navigation";
 import {
   getAllCompanies,
@@ -248,6 +249,9 @@ export default async function CompanyPage({
         </dl>
       </Section>
 
+      {practiceCatalog.packs.some((p) => p.slug === slug) && (
+        <p className="rounded-lg border p-4 text-sm"><Link href={"/practice?company=" + slug} className="font-medium underline underline-offset-4">Open original role-based practice for {company.company} →</Link> Separate exercises with follow-ups, review criteria and private progress.</p>
+      )}
       <p className="text-sm text-muted-foreground">
         Browse all{" "}
         <Link href="/dsa/questions" className="underline underline-offset-4">
@@ -257,7 +261,7 @@ export default async function CompanyPage({
       </p>
 
       {sources.length > 0 && (
-        <Section title="Sources" description="Public interview reports backing this data.">
+        <Section title="Sources" description="Public references associated with this legacy guide; confidence scores are editorial, not measured probabilities.">
           <ul className="space-y-2 text-sm">
             {sources.map((s, i) => (
               <li key={`${s.name}-${i}`} className="flex flex-col">
