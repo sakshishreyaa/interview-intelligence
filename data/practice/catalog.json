@@ -1,0 +1,1552 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "packs": [
+    {
+      "slug": "openai",
+      "company": "OpenAI",
+      "focus": "Production agent systems, inference APIs and reliability",
+      "count": 5
+    },
+    {
+      "slug": "anthropic",
+      "company": "Anthropic",
+      "focus": "Tool boundaries, evaluations and trustworthy applications",
+      "count": 5
+    },
+    {
+      "slug": "mongodb",
+      "company": "MongoDB",
+      "focus": "Database internals, concurrency and backend reliability",
+      "count": 5
+    },
+    {
+      "slug": "databricks",
+      "company": "Databricks",
+      "focus": "Data pipelines, distributed compute and AI platforms",
+      "count": 5
+    },
+    {
+      "slug": "meta",
+      "company": "Meta",
+      "focus": "Product backend, production engineering and applied AI",
+      "count": 5
+    },
+    {
+      "slug": "google",
+      "company": "Google",
+      "focus": "Algorithmic rigor, distributed services and reliability",
+      "count": 8
+    },
+    {
+      "slug": "amazon",
+      "company": "Amazon",
+      "focus": "Backend services, operational ownership and high-scale commerce",
+      "count": 5
+    },
+    {
+      "slug": "google-deepmind",
+      "company": "Google DeepMind",
+      "focus": "Research engineering, evaluation pipelines and experimentation",
+      "count": 5
+    },
+    {
+      "slug": "nvidia",
+      "company": "NVIDIA",
+      "focus": "Accelerator infrastructure, inference and performance",
+      "count": 5
+    },
+    {
+      "slug": "confluent",
+      "company": "Confluent",
+      "focus": "Kafka, stream processing and reliability",
+      "count": 5
+    },
+    {
+      "slug": "elastic",
+      "company": "Elastic",
+      "focus": "Search, indexing and observability",
+      "count": 5
+    },
+    {
+      "slug": "hugging-face",
+      "company": "Hugging Face",
+      "focus": "Open-source model tooling, serving and datasets",
+      "count": 5
+    },
+    {
+      "slug": "rubrik",
+      "company": "Rubrik",
+      "focus": "Storage, recovery, distributed systems and security",
+      "count": 5
+    },
+    {
+      "slug": "redis",
+      "company": "Redis",
+      "focus": "In-memory data systems, caching and concurrency",
+      "count": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "openai-agent-runner",
+      "title": "Durable agent execution",
+      "category": "Applied AI",
+      "difficulty": "Hard",
+      "role": "Applied AI",
+      "prompt": "A multi-step agent can call external systems, pause for confirmation and resume after a worker crashes. Design the execution state and failure handling.",
+      "followups": [
+        "What must be persisted before a tool call?",
+        "How would retries avoid duplicate irreversible side effects?"
+      ],
+      "review": [
+        "Persisted state and checkpoints",
+        "Idempotency keys and bounded retries",
+        "Approval boundaries and traceability"
+      ],
+      "company": "OpenAI",
+      "companySlug": "openai",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "openai-token-stream",
+      "title": "Streaming model API",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Design a multi-tenant streaming text generation API. Clients may disconnect mid-stream and retry. Provide latency and isolation goals.",
+      "followups": [
+        "How would admission control account for unknown output length?",
+        "What happens when cancellation reaches an inference worker?"
+      ],
+      "review": [
+        "Backpressure and cancellation",
+        "Fair scheduling and per-tenant quotas",
+        "TTFT and token throughput metrics"
+      ],
+      "company": "OpenAI",
+      "companySlug": "openai",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "openai-eval-regression",
+      "title": "Agent evaluation regression",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "An agent passes its final-answer grader but invokes an unnecessary tool in many cases. Design an evaluation strategy that detects the regression.",
+      "followups": [
+        "What labels should be collected?",
+        "How would you compare judge output against human reviewers?"
+      ],
+      "review": [
+        "Task and trajectory outcomes separated",
+        "Representative held-out cases",
+        "Judge calibration and cost metrics"
+      ],
+      "company": "OpenAI",
+      "companySlug": "openai",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "openai-context-trimmer",
+      "title": "Context budget allocator",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "Given chronological messages with token counts, a mandatory system prefix and protected references, select context under a fixed budget. Preserve chronological order and report impossible constraints.",
+      "followups": [
+        "How would retrieval priority change the policy?",
+        "What if a protected message alone exceeds budget?"
+      ],
+      "review": [
+        "Precise mandatory vs optional policy",
+        "Budget and ordering invariants",
+        "Edge cases and deterministic output"
+      ],
+      "company": "OpenAI",
+      "companySlug": "openai",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "openai-ops-story",
+      "title": "Reliability versus quality trade-off",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "Describe a real incident where an optimization improved one service metric but hurt another. Explain what you measured and what you changed.",
+      "followups": [
+        "What evidence showed the downside?",
+        "What guardrail did you add afterward?"
+      ],
+      "review": [
+        "Specific ownership and evidence",
+        "Clear trade-off",
+        "Validation and changed behavior"
+      ],
+      "company": "OpenAI",
+      "companySlug": "openai",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "anthropic-tool-gateway",
+      "title": "Scoped tool gateway",
+      "category": "Applied AI",
+      "difficulty": "Hard",
+      "role": "Security",
+      "prompt": "Design a gateway that lets an assistant read approved resources but prevents unauthorized mutations, even when tool outputs contain misleading instructions.",
+      "followups": [
+        "Where is the authorization decision made?",
+        "How would you measure security and legitimate task success separately?"
+      ],
+      "review": [
+        "Enforce permissions outside the model",
+        "Resource/action scope and audit log",
+        "Independent adversarial evaluation"
+      ],
+      "company": "Anthropic",
+      "companySlug": "anthropic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "anthropic-agent-replay",
+      "title": "Reproducible agent replay",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Design a trace-driven replay service for an agent that calls nondeterministic models and tools; enable offline inspection without accidentally executing side effects.",
+      "followups": [
+        "What is recorded and redacted?",
+        "What can replay verify versus live execution?"
+      ],
+      "review": [
+        "Versioned fixtures and trace IDs",
+        "Mocked side effects",
+        "Privacy and clear limitations"
+      ],
+      "company": "Anthropic",
+      "companySlug": "anthropic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "anthropic-judge-check",
+      "title": "Judge disagreement",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "A grading model prefers verbose but incorrect answers over concise correct answers. Build a rubric and validate it against a human-reviewed set.",
+      "followups": [
+        "Which failure slices deserve extra data?",
+        "When should grading abstain?"
+      ],
+      "review": [
+        "Independent ground truth",
+        "Position/verbosity-bias tests",
+        "Agreement statistics and uncertainty"
+      ],
+      "company": "Anthropic",
+      "companySlug": "anthropic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "anthropic-tool-timeout",
+      "title": "Tool fan-out coordinator",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Implement a coordinator that runs independent tool calls with a concurrency limit, gathers partial results and times out safely without losing completed work.",
+      "followups": [
+        "How do you avoid leaking tasks?",
+        "What if every tool times out?"
+      ],
+      "review": [
+        "Bounded concurrency and monotonic clock",
+        "Partial results and cancellation",
+        "Tests for errors and timeouts"
+      ],
+      "company": "Anthropic",
+      "companySlug": "anthropic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "anthropic-safety-tradeoff",
+      "title": "When a shortcut failed",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Security",
+      "prompt": "Describe a time you changed a design after discovering a safety or correctness risk.",
+      "followups": [
+        "What changed your mind?",
+        "How did you prevent repeat failure?"
+      ],
+      "review": [
+        "Honest prior belief",
+        "Concrete evidence",
+        "Specific prevention"
+      ],
+      "company": "Anthropic",
+      "companySlug": "anthropic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "mongodb-singleflight",
+      "title": "Concurrent cache miss",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Implement a thread-safe bounded cache. Multiple callers for the same missing key must share one slow loader; unrelated keys should proceed independently.",
+      "followups": [
+        "How do waiters learn about loader failure?",
+        "Can loading survive eviction or cancellation?"
+      ],
+      "review": [
+        "Per-key synchronization",
+        "Never hold global lock during I/O",
+        "Document capacity and failure semantics"
+      ],
+      "company": "MongoDB",
+      "companySlug": "mongodb",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "mongodb-versioned-document",
+      "title": "Versioned document store",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Data platforms",
+      "prompt": "Support put(key, value, timestamp) and get(key, timestamp) returning the latest value no later than the timestamp. Discuss out-of-order writes.",
+      "followups": [
+        "What is the complexity for append-only versus arbitrary order?",
+        "How would TTL affect historical reads?"
+      ],
+      "review": [
+        "Ordered history",
+        "Binary-search boundary cases",
+        "Concurrency and retention assumptions"
+      ],
+      "company": "MongoDB",
+      "companySlug": "mongodb",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "mongodb-replica",
+      "title": "Replica read consistency",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design a read/write API over a primary and followers. Support both lower-latency stale reads and monotonic reads for a session.",
+      "followups": [
+        "What token tracks session progress?",
+        "How does failover interact with acknowledged writes?"
+      ],
+      "review": [
+        "Replication lag and consistency guarantees",
+        "Session version watermark",
+        "Failure and retry modes"
+      ],
+      "company": "MongoDB",
+      "companySlug": "mongodb",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "mongodb-index",
+      "title": "Index selection under skew",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Data platforms",
+      "prompt": "A document API has high P99 latency although average latency is good. One tenant has most of the documents. Explain how you would diagnose and improve index/query behavior.",
+      "followups": [
+        "What would an explain plan reveal?",
+        "Would adding every possible index help?"
+      ],
+      "review": [
+        "Execution stats and query shapes",
+        "Selectivity and index maintenance trade-offs",
+        "Tenant-specific measurements"
+      ],
+      "company": "MongoDB",
+      "companySlug": "mongodb",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "mongodb-conflict",
+      "title": "Incident after migration",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Explain how you managed a failed data migration and communicated the risk.",
+      "followups": [
+        "How did you decide to roll back?",
+        "What verification stopped recurrence?"
+      ],
+      "review": [
+        "Measured blast radius",
+        "Ownership and stakeholder clarity",
+        "Reconciliation checks"
+      ],
+      "company": "MongoDB",
+      "companySlug": "mongodb",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "databricks-checkpoint",
+      "title": "Streaming checkpoint recovery",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design a streaming aggregation job that can recover from worker failure, replay input and avoid counting duplicate events.",
+      "followups": [
+        "Where do offsets and state commit atomically?",
+        "How do late events and corrections affect the design?"
+      ],
+      "review": [
+        "Checkpoint/offset consistency",
+        "Idempotent outputs",
+        "Watermarks and end-to-end semantics"
+      ],
+      "company": "Databricks",
+      "companySlug": "databricks",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "databricks-spill",
+      "title": "External merge under memory pressure",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Given several large sorted streams, merge records by key and reconcile duplicates without loading all records in memory.",
+      "followups": [
+        "How do you handle a very hot key?",
+        "What is the memory bound and I/O cost?"
+      ],
+      "review": [
+        "Heap or multiway merge",
+        "Bounded buffers",
+        "Explicit conflict policy"
+      ],
+      "company": "Databricks",
+      "companySlug": "databricks",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "databricks-lakehouse",
+      "title": "Metadata-heavy data lake",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "A lake stores many tiny partition files and metadata listing dominates query time. Design a compaction and metadata strategy with concurrent readers.",
+      "followups": [
+        "How are old snapshots protected?",
+        "How do you measure compaction effectiveness?"
+      ],
+      "review": [
+        "Atomic snapshot visibility",
+        "Background compaction",
+        "Small-file and metadata metrics"
+      ],
+      "company": "Databricks",
+      "companySlug": "databricks",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "databricks-batch",
+      "title": "GPU and CPU workload scheduling",
+      "category": "Platform & reliability",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "Design a scheduler for heterogeneous jobs with resource requirements, deadlines and retry policies.",
+      "followups": [
+        "How do you prevent tenant starvation?",
+        "What happens when a worker is preempted?"
+      ],
+      "review": [
+        "Resource-aware placement",
+        "Fairness and admission control",
+        "Retry and cancellation state"
+      ],
+      "company": "Databricks",
+      "companySlug": "databricks",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "databricks-rag-data",
+      "title": "Retrieval over governed data",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "Design retrieval for an enterprise assistant whose documents have row-level access policies and frequent updates.",
+      "followups": [
+        "How do you avoid leaking restricted candidates through reranking?",
+        "How would stale index entries be detected?"
+      ],
+      "review": [
+        "Access filtering and versioning",
+        "Retrieval quality metrics",
+        "Deletion and refresh handling"
+      ],
+      "company": "Databricks",
+      "companySlug": "databricks",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "meta-product-feed",
+      "title": "Feed freshness during spikes",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "A messaging-adjacent feed must show recently published items, respect privacy and handle users with millions of followers. Design the serving path.",
+      "followups": [
+        "When do you switch between fan-out strategies?",
+        "How are privacy revocations propagated?"
+      ],
+      "review": [
+        "Hot-key and fan-out trade-offs",
+        "Cache and source of truth",
+        "Privacy and invalidation"
+      ],
+      "company": "Meta",
+      "companySlug": "meta",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "meta-merge-intervals",
+      "title": "Deduplicate event windows",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Given unsorted half-open intervals tagged by user, return each user's disjoint union and total covered duration.",
+      "followups": [
+        "Should touching intervals merge?",
+        "How would you stream sorted input?"
+      ],
+      "review": [
+        "Half-open boundary semantics",
+        "Sorting complexity",
+        "User isolation and edge cases"
+      ],
+      "company": "Meta",
+      "companySlug": "meta",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "meta-release",
+      "title": "Investigate a rollout regression",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "A canary shows errors only for Android clients in one region. Explain the investigation, rollback criteria and follow-up.",
+      "followups": [
+        "What dimensions help isolate the regression?",
+        "How would you distinguish correlated traffic changes?"
+      ],
+      "review": [
+        "Slice metrics and deployment correlation",
+        "Safe rollback",
+        "Verification after mitigation"
+      ],
+      "company": "Meta",
+      "companySlug": "meta",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "meta-enterprise",
+      "title": "Enterprise AI pilot",
+      "category": "Applied AI",
+      "difficulty": "Hard",
+      "role": "Applied AI",
+      "prompt": "A customer wants an agent to answer product support questions and create tickets. Scope a pilot with measurable quality and permission boundaries.",
+      "followups": [
+        "What data would you request first?",
+        "How would you define launch and rollback gates?"
+      ],
+      "review": [
+        "Customer outcome and baseline",
+        "Controlled tool calls",
+        "Evaluation and adoption metrics"
+      ],
+      "company": "Meta",
+      "companySlug": "meta",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "meta-ownership",
+      "title": "Cross-team ownership",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Describe a cross-team change that you owned without formal authority.",
+      "followups": [
+        "How did disagreements get resolved?",
+        "What did you measure and own personally?"
+      ],
+      "review": [
+        "Concrete individual decisions",
+        "Trade-offs and alignment",
+        "Evidence and reflection"
+      ],
+      "company": "Meta",
+      "companySlug": "meta",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-range-updates",
+      "title": "Difference array: high-volume range increments",
+      "category": "DSA",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "An array starts at zero. Process many inclusive range increments, then return which indices exceed a threshold. Use a difference array to avoid touching each element per update.",
+      "followups": [
+        "How do you handle negative increments?",
+        "What if queries arrive interleaved with updates?"
+      ],
+      "review": [
+        "Difference array for offline range updates",
+        "Prefix sum reconstruction",
+        "Inclusive boundaries and online alternative"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-interval-overlap",
+      "title": "Sweep-line: maximum interval overlap",
+      "category": "DSA",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Given unsorted half-open booked intervals [start, end), return the earliest timestamp where concurrency reaches its maximum, and the maximum number of active bookings.",
+      "followups": [
+        "How do start and end events at an identical timestamp interact?",
+        "How would you return every time segment at peak load?"
+      ],
+      "review": [
+        "Event sorting and prefix count",
+        "Half-open interval tie-breaking: departures before arrivals or aggregate deltas",
+        "Empty input and duplicate intervals"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-sparse-range",
+      "title": "Coordinate compression: sparse range updates",
+      "category": "DSA",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "You receive inclusive range additions on integer coordinates up to 10^12. Compute how many integer positions finish above a specified threshold without allocating a dense difference array.",
+      "followups": [
+        "How do you represent the transition immediately after the right endpoint?",
+        "How does the length between compressed coordinates affect your count?"
+      ],
+      "review": [
+        "Sparse difference-map events at left and right + 1",
+        "Coordinate compression and sorted event sweep",
+        "Weight intervals by coordinate gaps; handle negatives and boundaries"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-sweep-ties",
+      "title": "Sweep-line tie-breaking at shared endpoints",
+      "category": "DSA",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "A server capacity planner receives closed time windows [start, end] for jobs and must count the maximum simultaneous jobs at integer timestamps. Implement an event sweep and explain precisely how it differs from half-open intervals.",
+      "followups": [
+        "Should jobs ending and starting at the same timestamp count as concurrent?",
+        "How would you extend this to event times with real-valued timestamps?"
+      ],
+      "review": [
+        "Closed interval semantics: arrivals before departures at equal endpoints",
+        "Use right + 1 only for integral coordinates",
+        "Counter invariant, duplicates and zero-length intervals"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-k-dependencies",
+      "title": "Build dependency execution",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "A directed dependency graph contains tasks with durations. Detect cycles and find earliest completion time of each task with unlimited workers.",
+      "followups": [
+        "How does a worker limit change the problem?",
+        "What if dependencies are added dynamically?"
+      ],
+      "review": [
+        "Topological processing",
+        "Critical path reasoning",
+        "Cycle and empty input tests"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-global-search",
+      "title": "Cross-region search freshness",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Design document search for a globally distributed product where updates should be searchable quickly and ranking may lag slightly.",
+      "followups": [
+        "How do updates and deletes reach indexes?",
+        "What happens if a regional index is stale?"
+      ],
+      "review": [
+        "Change stream and indexing pipeline",
+        "Consistency and freshness targets",
+        "Regional fallback and ACL handling"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-slo-burn",
+      "title": "Error-budget burn alerts",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "A service has a monthly availability target but alerting only on average daily availability misses outages. Design short and long-window alerts.",
+      "followups": [
+        "How do you ignore low-traffic noise?",
+        "Which incident action does each severity require?"
+      ],
+      "review": [
+        "SLI denominators and burn rates",
+        "Multi-window signals",
+        "Testing false positives"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-uncertainty",
+      "title": "Make a decision under uncertainty",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Describe a technical decision with incomplete data and how you later revised it.",
+      "followups": [
+        "What could falsify your assumption?",
+        "How did you communicate uncertainty?"
+      ],
+      "review": [
+        "Explicit assumptions",
+        "Evidence-led revision",
+        "Clear ownership"
+      ],
+      "company": "Google",
+      "companySlug": "google",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "amazon-inventory-race",
+      "title": "Inventory reservation race",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Implement a thread-safe inventory reservation service with quantity limits, expiry and idempotent confirmation.",
+      "followups": [
+        "What if confirmation races expiry?",
+        "How do you test duplicate requests?"
+      ],
+      "review": [
+        "Atomic state transitions",
+        "Clock and expiration semantics",
+        "Idempotency and invariants"
+      ],
+      "company": "Amazon",
+      "companySlug": "amazon",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "amazon-fulfillment",
+      "title": "Order fulfillment orchestration",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Design an order workflow spanning payment authorization, inventory hold and fulfillment. Every downstream call can time out or duplicate.",
+      "followups": [
+        "Which operations support compensation?",
+        "How is the workflow reconciled after a crash?"
+      ],
+      "review": [
+        "Durable state and sagas",
+        "Idempotent events",
+        "Outbox and reconciliation"
+      ],
+      "company": "Amazon",
+      "companySlug": "amazon",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "amazon-catalog-search",
+      "title": "Search index for catalog",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design product search with faceted filtering, inventory updates and eventual indexing. Prioritize availability and transparent freshness.",
+      "followups": [
+        "What should be returned if index and inventory disagree?",
+        "How would you avoid a full reindex on schema change?"
+      ],
+      "review": [
+        "CDC and versioned indexes",
+        "Separation of search and stock truth",
+        "Backfill, failover and caching"
+      ],
+      "company": "Amazon",
+      "companySlug": "amazon",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "amazon-iterator",
+      "title": "Multi-source event iterator",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Merge timestamp-sorted event streams into a single iterator and deduplicate equal event IDs under a documented policy.",
+      "followups": [
+        "How are input exhaustion and timestamp ties handled?",
+        "How does it work with unbounded streams?"
+      ],
+      "review": [
+        "Heap and deterministic tie breaker",
+        "Lazy iteration",
+        "Deduplication memory bounds"
+      ],
+      "company": "Amazon",
+      "companySlug": "amazon",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "amazon-customer",
+      "title": "Customer impact and ownership",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Describe a situation where you investigated a customer issue outside your assigned task.",
+      "followups": [
+        "What data justified prioritization?",
+        "What lasting improvement followed?"
+      ],
+      "review": [
+        "Customer problem and individual action",
+        "Measurable outcome if known",
+        "Mechanism to prevent recurrence"
+      ],
+      "company": "Amazon",
+      "companySlug": "amazon",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-deepmind-repro",
+      "title": "Reproducible experiment runner",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Applied AI",
+      "prompt": "Design an experiment runner that records dataset versions, seeds, model versions and config so results can be reproduced across machines.",
+      "followups": [
+        "Which operations can remain nondeterministic?",
+        "How would cached artifacts be invalidated?"
+      ],
+      "review": [
+        "Immutable run metadata",
+        "Artifact hashes and environment capture",
+        "Reproduction versus statistical reproducibility"
+      ],
+      "company": "Google DeepMind",
+      "companySlug": "google-deepmind",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-deepmind-batch-worker",
+      "title": "Batch evaluation workers",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Implement a queue-backed evaluation worker that retries transient failures, records terminal outcomes and stops after a configured retry budget.",
+      "followups": [
+        "What if a worker crashes between compute and ack?",
+        "How would you make output writes idempotent?"
+      ],
+      "review": [
+        "Attempt state and retry classification",
+        "Ack and output consistency",
+        "Tests for permanent failures"
+      ],
+      "company": "Google DeepMind",
+      "companySlug": "google-deepmind",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-deepmind-ablations",
+      "title": "Ablation study design",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "A new retrieval component improves overall validation score but performs worse on long queries. Design experiments to isolate the cause.",
+      "followups": [
+        "What baseline and splits would you use?",
+        "How do you prevent accidental test-set tuning?"
+      ],
+      "review": [
+        "Controlled changes",
+        "Slice metrics and repeated trials",
+        "Held-out protocol and uncertainty"
+      ],
+      "company": "Google DeepMind",
+      "companySlug": "google-deepmind",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-deepmind-gpu-plan",
+      "title": "Reallocate research compute",
+      "category": "Platform & reliability",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "Several experiments compete for a shared accelerator pool. Design scheduling priorities that balance urgent runs, fairness, and utilization.",
+      "followups": [
+        "How are checkpointing and preemption handled?",
+        "What signals inform queue policies?"
+      ],
+      "review": [
+        "Resource quotas and priorities",
+        "Checkpoint cost/placement",
+        "Queue and utilization monitoring"
+      ],
+      "company": "Google DeepMind",
+      "companySlug": "google-deepmind",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "google-deepmind-publish",
+      "title": "Negative research result",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "Describe a hypothesis or design you tested that did not work; explain what the negative result taught you.",
+      "followups": [
+        "What was the strongest evidence?",
+        "How did you decide the next experiment?"
+      ],
+      "review": [
+        "Clear hypothesis and setup",
+        "Honest evidence",
+        "Actionable learning"
+      ],
+      "company": "Google DeepMind",
+      "companySlug": "google-deepmind",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "nvidia-prefill-decode",
+      "title": "Inference serving trade-offs",
+      "category": "Applied AI",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "Design a serving strategy balancing short interactive requests and long generation jobs sharing GPU memory.",
+      "followups": [
+        "How would KV cache pressure affect admission?",
+        "What metrics distinguish prefill and decode bottlenecks?"
+      ],
+      "review": [
+        "Separate latency and throughput objectives",
+        "Memory and batching trade-offs",
+        "Fair scheduling and cancellation"
+      ],
+      "company": "NVIDIA",
+      "companySlug": "nvidia",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "nvidia-gpu-metrics",
+      "title": "GPU fleet telemetry",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "Design fleet health telemetry where devices may report late or stop reporting. Provide automated but explainable health status.",
+      "followups": [
+        "How do you distinguish silence from failure?",
+        "How do you handle duplicates and time skew?"
+      ],
+      "review": [
+        "Heartbeat and freshness semantics",
+        "Versioned aggregation and alerts",
+        "Failure domain isolation"
+      ],
+      "company": "NVIDIA",
+      "companySlug": "nvidia",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "nvidia-watermark",
+      "title": "Bounded job execution",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Implement a resource-budgeted job queue. Each job requests a number of resource units; cancellation and completion release units exactly once.",
+      "followups": [
+        "What fairness policy prevents large jobs starving?",
+        "What happens if the worker crashes?"
+      ],
+      "review": [
+        "Atomic allocation",
+        "Correct release on failure",
+        "Queue fairness and invariants"
+      ],
+      "company": "NVIDIA",
+      "companySlug": "nvidia",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "nvidia-profile",
+      "title": "Locate throughput bottleneck",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "A batch processing service underutilizes GPUs while CPUs and storage are saturated. Explain your evidence-driven optimization plan.",
+      "followups": [
+        "How do you isolate preprocessing from device work?",
+        "What accuracy or quality checks are necessary?"
+      ],
+      "review": [
+        "Stage timing and profiler evidence",
+        "Controlled bottleneck tests",
+        "Quality guardrails"
+      ],
+      "company": "NVIDIA",
+      "companySlug": "nvidia",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "nvidia-latency",
+      "title": "Benchmark interpretation",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "Describe a time benchmark results changed your design. Explain the baseline and what was held constant.",
+      "followups": [
+        "How did you account for variance?",
+        "What did the benchmark not prove?"
+      ],
+      "review": [
+        "Reproducible experiment",
+        "Concrete trade-off",
+        "Honest limitations"
+      ],
+      "company": "NVIDIA",
+      "companySlug": "nvidia",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "confluent-consumer",
+      "title": "Consumer failure semantics",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design an event-driven processor that consumes Kafka events and writes to an external database; the same event may be delivered multiple times.",
+      "followups": [
+        "How do offset commits interact with writes?",
+        "What happens during rebalances?"
+      ],
+      "review": [
+        "At-least-once versus exactly-once boundaries",
+        "Idempotency and transaction strategy",
+        "Rebalance and retry handling"
+      ],
+      "company": "Confluent",
+      "companySlug": "confluent",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "confluent-lag",
+      "title": "Partition lag diagnosis",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "A Kafka consumer group has rising lag on two partitions only. Identify how you would diagnose the problem and safely restore service.",
+      "followups": [
+        "What would a key distribution reveal?",
+        "When does adding consumers stop helping?"
+      ],
+      "review": [
+        "Partition skew and throughput",
+        "Consumer bottlenecks",
+        "Backpressure and safe mitigation"
+      ],
+      "company": "Confluent",
+      "companySlug": "confluent",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "confluent-watermarks",
+      "title": "Out-of-order event aggregation",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Compute per-user counts in event-time windows, allowing lateness up to a bound. Define how results are finalized and updated.",
+      "followups": [
+        "What if the stream becomes idle?",
+        "What happens when an event arrives beyond the bound?"
+      ],
+      "review": [
+        "Watermark semantics",
+        "State retention",
+        "Late-event tests"
+      ],
+      "company": "Confluent",
+      "companySlug": "confluent",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "confluent-schema",
+      "title": "Schema evolution",
+      "category": "System design",
+      "difficulty": "Medium",
+      "role": "Data platforms",
+      "prompt": "Design an event schema rollout while old and new producer/consumer versions coexist.",
+      "followups": [
+        "Which compatibility policy applies?",
+        "How do you rollback a bad schema?"
+      ],
+      "review": [
+        "Backward/forward compatibility",
+        "Versioning and rollout",
+        "Validation and monitoring"
+      ],
+      "company": "Confluent",
+      "companySlug": "confluent",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "confluent-migration",
+      "title": "Streaming migration trade-off",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Data platforms",
+      "prompt": "Describe an incremental migration where data correctness mattered more than speed.",
+      "followups": [
+        "How did you prove outputs were equivalent?",
+        "Who made the cutover decision?"
+      ],
+      "review": [
+        "Reconciliation plan",
+        "Rollback criteria",
+        "Ownership and communication"
+      ],
+      "company": "Confluent",
+      "companySlug": "confluent",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "elastic-indexing",
+      "title": "Incremental search indexing",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design a search platform ingesting updates and deletions from an operational database, with relevance ranking and tenant filters.",
+      "followups": [
+        "How do you resolve out-of-order versions?",
+        "How does a rebuild avoid serving stale results?"
+      ],
+      "review": [
+        "Versioned events and tombstones",
+        "Alias/snapshot cutover",
+        "Tenant authorization"
+      ],
+      "company": "Elastic",
+      "companySlug": "elastic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "elastic-postings",
+      "title": "Intersect postings lists",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Given sorted posting lists for several search terms, return matching IDs efficiently. Some lists are much longer than others.",
+      "followups": [
+        "When is binary search preferable to merge?",
+        "How do duplicates affect correctness?"
+      ],
+      "review": [
+        "Shortest-list-first strategy",
+        "Two-pointer or galloping search",
+        "Complexity and edge cases"
+      ],
+      "company": "Elastic",
+      "companySlug": "elastic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "elastic-observability",
+      "title": "Search slow-query triage",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "One search shard has high P99 latency and CPU after an index migration. Design a diagnostic sequence and rollout safety plan.",
+      "followups": [
+        "What statistics distinguish hot shards?",
+        "Which changes can affect ranking or recall?"
+      ],
+      "review": [
+        "Query and shard profiling",
+        "Hot-key or allocation analysis",
+        "Canary verification"
+      ],
+      "company": "Elastic",
+      "companySlug": "elastic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "elastic-hybrid",
+      "title": "Hybrid retrieval evaluation",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "Compare lexical search and vector search for technical support queries where exact error codes matter. Design a retrieval benchmark.",
+      "followups": [
+        "How do you measure recall and relevance separately?",
+        "How do you build a labeled query set?"
+      ],
+      "review": [
+        "BM25/vector strengths",
+        "Hybrid ranking and failure slices",
+        "Held-out labeled relevance"
+      ],
+      "company": "Elastic",
+      "companySlug": "elastic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "elastic-source",
+      "title": "Data-source ownership",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Discuss an incident caused by an upstream data change and how you negotiated a stable interface.",
+      "followups": [
+        "What did you monitor?",
+        "What contract prevents recurrence?"
+      ],
+      "review": [
+        "Specific interface failure",
+        "Coordination and evidence",
+        "Durable validation"
+      ],
+      "company": "Elastic",
+      "companySlug": "elastic",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "hugging-face-registry",
+      "title": "Model artifact registry",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Design a registry for large model artifacts with versioning, content-addressed downloads and resumable transfers.",
+      "followups": [
+        "How do clients verify integrity?",
+        "How do you handle garbage collection while versions are in use?"
+      ],
+      "review": [
+        "Immutable artifact hashes",
+        "Multipart or resumable download",
+        "Reference-aware retention"
+      ],
+      "company": "Hugging Face",
+      "companySlug": "hugging-face",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "hugging-face-dataset",
+      "title": "Dataset deduplication",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Data platforms",
+      "prompt": "A dataset consists of records with stable IDs and optional content hashes. Deduplicate with bounded memory and choose a deterministic winner.",
+      "followups": [
+        "What if many examples have identical content but different labels?",
+        "What is an external-memory strategy?"
+      ],
+      "review": [
+        "Stable order and conflict policy",
+        "Hash/external sort trade-offs",
+        "Label conflict tests"
+      ],
+      "company": "Hugging Face",
+      "companySlug": "hugging-face",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "hugging-face-adapter",
+      "title": "Adapter deployment evaluation",
+      "category": "Applied AI",
+      "difficulty": "Medium",
+      "role": "Applied AI",
+      "prompt": "A team fine-tunes an adapter for a task and sees higher offline accuracy but worse latency. Design deployment evaluation and selection criteria.",
+      "followups": [
+        "What model/version metadata is necessary?",
+        "How would you isolate adapter versus tokenizer changes?"
+      ],
+      "review": [
+        "Held-out quality and latency metrics",
+        "Versioned artifacts",
+        "Fair baseline and rollout"
+      ],
+      "company": "Hugging Face",
+      "companySlug": "hugging-face",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "hugging-face-artifact-cache",
+      "title": "Shared artifact cache",
+      "category": "Platform & reliability",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "Build a cache for multi-gigabyte artifacts across workers, ensuring concurrent downloads are collapsed and partial files never become visible.",
+      "followups": [
+        "What if verification fails after download?",
+        "When can an artifact be evicted?"
+      ],
+      "review": [
+        "Atomic publication",
+        "File/hash validation and single-flight",
+        "Leases and eviction"
+      ],
+      "company": "Hugging Face",
+      "companySlug": "hugging-face",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "hugging-face-opensource",
+      "title": "Open-source contribution",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Describe how you would turn a bug report into a small reproducible test and maintainable fix.",
+      "followups": [
+        "How would you engage maintainers?",
+        "What would make the change reviewable?"
+      ],
+      "review": [
+        "Minimal reproduction",
+        "Tests and compatibility",
+        "Clear documentation"
+      ],
+      "company": "Hugging Face",
+      "companySlug": "hugging-face",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "rubrik-snapshot",
+      "title": "Incremental backup snapshots",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Data platforms",
+      "prompt": "Design a snapshot service that stores changed blocks, allows point-in-time recovery and expires old versions safely.",
+      "followups": [
+        "How do you detect corruption before restore?",
+        "How does reference counting handle shared blocks?"
+      ],
+      "review": [
+        "Immutable block identity",
+        "Snapshot metadata and retention",
+        "Restore integrity and failure scenarios"
+      ],
+      "company": "Rubrik",
+      "companySlug": "rubrik",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "rubrik-recovery",
+      "title": "Recovery dependency plan",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Given service dependencies and a set of failed services, compute a valid recovery order for affected services and identify cycles.",
+      "followups": [
+        "What if an unaffected dependency is unavailable?",
+        "Can recovery be parallelized?"
+      ],
+      "review": [
+        "Graph reachability and topological ordering",
+        "Cycle handling",
+        "Tests for disconnected services"
+      ],
+      "company": "Rubrik",
+      "companySlug": "rubrik",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "rubrik-tenant",
+      "title": "Backup access isolation",
+      "category": "Platform & reliability",
+      "difficulty": "Hard",
+      "role": "Security",
+      "prompt": "Design tenant-scoped access controls for backup browsing and restores so one tenant cannot enumerate another tenant's objects.",
+      "followups": [
+        "Where are access checks enforced?",
+        "How do audit records and temporary access work?"
+      ],
+      "review": [
+        "Authorization on every resource operation",
+        "Least privilege and tenant context",
+        "Audit and revocation tests"
+      ],
+      "company": "Rubrik",
+      "companySlug": "rubrik",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "rubrik-restore",
+      "title": "Restore validation",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "A backup job reports success but a restore test reveals a missing partition. Explain how to improve validation and alerting.",
+      "followups": [
+        "Which checks should occur during backup versus restore?",
+        "What would be a practical recovery SLO?"
+      ],
+      "review": [
+        "End-to-end recoverability versus job success",
+        "Sampling or manifest checks",
+        "Failure drills"
+      ],
+      "company": "Rubrik",
+      "companySlug": "rubrik",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "rubrik-retention",
+      "title": "Trade-off under compliance",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Security",
+      "prompt": "Describe a time a reliability or security requirement changed your initial design.",
+      "followups": [
+        "How did you explain the costs?",
+        "How did you validate compliance?"
+      ],
+      "review": [
+        "Requirements and concrete decision",
+        "Evidence and collaboration",
+        "Trade-offs and follow-up"
+      ],
+      "company": "Rubrik",
+      "companySlug": "rubrik",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "redis-ttl",
+      "title": "TTL cache semantics",
+      "category": "Coding",
+      "difficulty": "Hard",
+      "role": "Backend",
+      "prompt": "Implement a size-bounded cache with TTL and LRU eviction, then make it safe for concurrent access. Define read behavior at expiry.",
+      "followups": [
+        "What clock should measure elapsed time?",
+        "Can a stale entry be returned while refreshing?"
+      ],
+      "review": [
+        "Clock and expiry invariants",
+        "O(1) metadata updates",
+        "Concurrency and tests"
+      ],
+      "company": "Redis",
+      "companySlug": "redis",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "redis-hotkey",
+      "title": "Hot-key mitigation",
+      "category": "System design",
+      "difficulty": "Hard",
+      "role": "Infrastructure/SRE",
+      "prompt": "A distributed cache has uneven load due to one key and its backing database is slow. Design mitigation for spikes without serving stale data indefinitely.",
+      "followups": [
+        "When would you replicate or split keys?",
+        "How is data freshness bounded?"
+      ],
+      "review": [
+        "Single-flight and load shedding",
+        "Hot-key distribution",
+        "Freshness and failure policy"
+      ],
+      "company": "Redis",
+      "companySlug": "redis",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "redis-queue",
+      "title": "Leased work queue",
+      "category": "Coding",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Design a work queue API for claim, acknowledge and lease expiry. Jobs may be processed more than once.",
+      "followups": [
+        "What happens if a worker pauses past its lease?",
+        "How do dead-letter limits work?"
+      ],
+      "review": [
+        "State-machine transitions",
+        "Idempotency and retry budget",
+        "Lease-expiry tests"
+      ],
+      "company": "Redis",
+      "companySlug": "redis",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "redis-eviction",
+      "title": "Cache memory incident",
+      "category": "Platform & reliability",
+      "difficulty": "Medium",
+      "role": "Infrastructure/SRE",
+      "prompt": "Cache hit rate drops after a deployment even though request volume is stable. Explain diagnostics and a mitigation plan.",
+      "followups": [
+        "What would memory fragmentation or eviction metrics show?",
+        "How would you test configuration safely?"
+      ],
+      "review": [
+        "Hit/miss rate by namespace",
+        "Eviction and allocation evidence",
+        "Safe rollout"
+      ],
+      "company": "Redis",
+      "companySlug": "redis",
+      "provenance": "Original practice"
+    },
+    {
+      "id": "redis-latency",
+      "title": "Latency-versus-consistency decision",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "role": "Backend",
+      "prompt": "Describe a design where reducing latency introduced a consistency risk; explain your mitigation.",
+      "followups": [
+        "How did you measure freshness?",
+        "What would trigger a rollback?"
+      ],
+      "review": [
+        "Specific trade-off and ownership",
+        "Baseline metrics",
+        "Failure policy"
+      ],
+      "company": "Redis",
+      "companySlug": "redis",
+      "provenance": "Original practice"
+    }
+  ]
+}
