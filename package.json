@@ -8,7 +8,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:practice": "node --experimental-strip-types tests/practice.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
